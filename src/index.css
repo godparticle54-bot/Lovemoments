@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Poppins:wght@300;400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Poppins', system-ui, sans-serif;
+  --color-blush-50: #fff5f7;
+  --color-blush-100: #ffe4ea;
+  --color-blush-200: #ffc9d6;
+  --color-blush-300: #ffa3b8;
+  --color-blush-400: #f97a9d;
+  --color-blush-500: #ec4d7e;
+  --color-blush-600: #d6336c;
+  --color-rose-gold: #b76e79;
+  --color-cream: #fff9f2;
+  --color-lavender-100: #ede9fe;
+  --color-lavender-300: #c4b5fd;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-cream);
+  color: #3d2b33;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Floating hearts / petals drifting across a section */
+@keyframes drift {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(340deg);
+    opacity: 0;
+  }
+}
+.animate-drift {
+  animation: drift linear infinite;
+}
+
+/* Gentle up-and-down float for balloons */
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+.animate-bob {
+  animation: bob 3.2s ease-in-out infinite;
+}
+
+/* Falling confetti pieces */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0.4;
+  }
+}
+.animate-confetti {
+  animation: confetti-fall linear infinite;
+}
+
+/* Candle flame flicker */
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(-2deg);
+  }
+  50% {
+    transform: scale(1.15, 0.9) rotate(2deg);
+  }
+}
+.animate-flicker {
+  animation: flicker 0.5s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+/* Typewriter caret */
+@keyframes caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+.animate-caret {
+  animation: caret-blink 0.9s steps(1) infinite;
+}
